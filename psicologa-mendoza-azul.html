@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lic. Laura Giménez — Psicóloga en Mendoza | Terapia presencial y online</title>
+<meta name="description" content="Psicóloga clínica en Mendoza. Terapia individual, de pareja y adolescentes, presencial y online. Agendá tu primera consulta por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --niebla:#F3F6F8;        /* fondo principal: azul-gris casi blanco */
+    --bruma:#E4EBEF;         /* fondo alterno */
+    --pizarra:#2C3A47;       /* texto principal: azul pizarra oscuro */
+    --acero:#5E7185;         /* texto secundario */
+    --celeste:#8FAEC4;       /* azul grisáceo medio */
+    --profundo:#3E5C76;      /* azul principal para títulos/CTA secundario */
+    --lavanda:#9B8AA6;       /* acento suave */
+    --lavanda-osc:#7E6B8C;   /* acento hover */
+    --blanco:#FFFFFF;
+    --radio:22px;
+    --sombra:0 14px 40px rgba(44,58,71,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito Sans',sans-serif;
+    background:var(--niebla);
+    color:var(--pizarra);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.12}
+  img{max-width:100%;display:block}
+  .contenedor{width:min(1100px,92%);margin:0 auto}
+  section{padding:92px 0}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,246,248,.9);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--bruma);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;text-decoration:none;color:var(--pizarra)}
+  .logo em{font-style:italic;color:var(--profundo)}
+  .nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  .nav ul a{text-decoration:none;font-size:.92rem;font-weight:700;color:var(--acero);transition:color .2s}
+  .nav ul a:hover,.nav ul a:focus-visible{color:var(--profundo)}
+  .nav-cta{
+    background:var(--lavanda);color:var(--blanco)!important;
+    padding:10px 22px;border-radius:12px;transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--lavanda-osc)}
+  .menu-btn{display:none;background:none;border:none;font-size:1.6rem;color:var(--pizarra);cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:80px 0 0;position:relative}
+  .hero-inner{
+    background:linear-gradient(135deg,var(--profundo) 0%,var(--celeste) 100%);
+    border-radius:var(--radio);
+    padding:72px 64px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;color:var(--blanco);
+  }
+  /* Ondas concéntricas: elemento firma */
+  .ondas{position:absolute;right:-120px;top:-120px;width:480px;height:480px;pointer-events:none;opacity:.35}
+  .ondas circle{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1}
+  .hero .eyebrow{
+    display:inline-block;background:rgba(255,255,255,.16);
+    padding:6px 16px;border-radius:999px;
+    font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin-bottom:18px;color:var(--blanco)}
+  .hero h1 em{font-style:italic;color:#D8E4EE}
+  .hero p{font-size:1.08rem;color:rgba(255,255,255,.88);max-width:46ch;margin-bottom:32px}
+  .botones{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;border-radius:14px;text-decoration:none;
+    font-weight:800;font-size:.98rem;transition:transform .2s,background .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primario{background:var(--blanco);color:var(--profundo)}
+  .btn-primario:hover{background:#EAF1F6}
+  .btn-fantasma{border:1.5px solid rgba(255,255,255,.6);color:var(--blanco)}
+  .btn-fantasma:hover{background:rgba(255,255,255,.12)}
+  .hero-nota{margin-top:20px;font-size:.88rem;color:rgba(255,255,255,.75)}
+  .hero-foto{
+    aspect-ratio:4/5;border-radius:16px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:24px;font-size:.92rem;color:rgba(255,255,255,.9);
+    position:relative;z-index:2;
+  }
+  /* Franja de confianza bajo el hero */
+  .franja{
+    display:flex;justify-content:center;gap:44px;flex-wrap:wrap;
+    padding:34px 0 0;color:var(--acero);font-size:.92rem;font-weight:700;
+  }
+  .franja span{display:flex;align-items:center;gap:9px}
+
+  /* ---------- Identificación ---------- */
+  .titulo-seccion{text-align:center;max-width:660px;margin:0 auto 60px}
+  .titulo-seccion .eyebrow{
+    display:block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--lavanda-osc);margin-bottom:12px;
+  }
+  .titulo-seccion h2{font-size:clamp(1.9rem,3.8vw,2.7rem);margin-bottom:14px;color:var(--pizarra)}
+  .titulo-seccion p{color:var(--acero)}
+  .lista-sintomas{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:16px;max-width:920px;margin:0 auto;
+  }
+  .sintoma{
+    background:var(--blanco);border:1px solid var(--bruma);
+    border-radius:16px;padding:22px 24px;
+    display:flex;gap:14px;align-items:flex-start;font-size:.96rem;color:var(--pizarra);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .sintoma:hover{border-color:var(--celeste);box-shadow:var(--sombra)}
+  .sintoma svg{flex-shrink:0;margin-top:3px}
+  .cierre{
+    text-align:center;margin-top:46px;font-family:'Cormorant Garamond',serif;
+    font-size:1.45rem;font-style:italic;color:var(--profundo);
+  }
+
+  /* ---------- Sobre mí ---------- */
+  .sobre{background:var(--blanco)}
+  .sobre-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+  .sobre-foto{
+    aspect-ratio:4/5;border-radius:var(--radio);
+    background:linear-gradient(200deg,var(--bruma),var(--celeste));
+    display:flex;align-items:center;justify-content:center;
+    color:var(--acero);text-align:center;padding:24px;box-shadow:var(--sombra);
+    position:relative;
+  }
+  .sobre-foto::after{
+    content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.7);
+    border-radius:14px;pointer-events:none;
+  }
+  .sobre-texto .eyebrow{
+    display:block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--lavanda-osc);margin-bottom:12px;
+  }
+  .sobre-texto h2{font-size:clamp(1.9rem,3.8vw,2.6rem);margin-bottom:18px}
+  .sobre-texto p{color:var(--acero);margin-bottom:16px}
+  .credenciales{margin-top:26px;display:grid;gap:12px}
+  .credencial{
+    display:flex;gap:12px;align-items:center;font-weight:700;font-size:.94rem;
+    background:var(--niebla);border-radius:12px;padding:13px 16px;
+  }
+  .credencial svg{flex-shrink:0}
+
+  /* ---------- Servicios ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{
+    background:var(--blanco);border-radius:var(--radio);padding:34px 28px;
+    border-top:4px solid var(--celeste);box-shadow:var(--sombra);
+    transition:transform .25s,border-color .25s;
+  }
+  .card:nth-child(2){border-top-color:var(--lavanda)}
+  .card:nth-child(3){border-top-color:var(--profundo)}
+  .card:nth-child(4){border-top-color:var(--acero)}
+  .card:hover{transform:translateY(-6px)}
+  .card .icono{
+    width:50px;height:50px;border-radius:14px;background:var(--niebla);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .card h3{font-size:1.35rem;margin-bottom:10px;color:var(--pizarra)}
+  .card p{font-size:.93rem;color:var(--acero)}
+
+  /* ---------- Proceso ---------- */
+  .proceso{background:var(--blanco)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:980px;margin:0 auto;position:relative}
+  .paso{padding:0 30px;text-align:center;position:relative}
+  .paso + .paso::before{
+    content:"";position:absolute;left:0;top:34px;bottom:auto;height:1px;width:0;
+  }
+  .paso .num{
+    width:68px;height:68px;border-radius:50%;margin:0 auto 20px;
+    background:var(--niebla);border:1.5px solid var(--celeste);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--profundo);
+  }
+  .linea-pasos{
+    position:absolute;top:34px;left:16%;right:16%;height:1px;
+    background:var(--bruma);z-index:-1;
+  }
+  .paso h3{font-size:1.3rem;margin-bottom:10px}
+  .paso p{font-size:.94rem;color:var(--acero)}
+
+  /* ---------- FAQ ---------- */
+  .faq-lista{max-width:740px;margin:0 auto;display:grid;gap:12px}
+  .faq-item{
+    background:var(--blanco);border:1px solid var(--bruma);border-radius:16px;
+    overflow:hidden;transition:border-color .2s;
+  }
+  .faq-item.abierto{border-color:var(--lavanda)}
+  .faq-preg{
+    width:100%;background:none;border:none;text-align:left;cursor:pointer;
+    padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:1rem;color:var(--pizarra);
+  }
+  .faq-preg .mas{
+    flex-shrink:0;width:28px;height:28px;border-radius:9px;
+    background:var(--niebla);color:var(--lavanda-osc);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.25rem;font-weight:400;transition:transform .3s,background .3s,color .3s;
+  }
+  .faq-item.abierto .mas{transform:rotate(45deg);background:var(--lavanda);color:var(--blanco)}
+  .faq-resp{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--acero);font-size:.95rem}
+  .faq-resp p{padding:0 24px 22px}
+
+  /* ---------- Contacto ---------- */
+  .contacto{background:var(--blanco)}
+  .contacto-caja{
+    background:linear-gradient(135deg,var(--profundo),var(--celeste));
+    border-radius:var(--radio);padding:64px;color:var(--blanco);
+    display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;
+    position:relative;overflow:hidden;
+  }
+  .contacto-caja h2{font-size:clamp(1.9rem,3.8vw,2.6rem);margin-bottom:16px;color:var(--blanco)}
+  .contacto-caja .intro{color:rgba(255,255,255,.85);margin-bottom:30px;max-width:44ch}
+  .dato{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .dato .icono-dato{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .dato strong{display:block;font-size:.94rem}
+  .dato span{font-size:.9rem;color:rgba(255,255,255,.78)}
+  .mapa{
+    border-radius:16px;overflow:hidden;aspect-ratio:1/1;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.85);text-align:center;padding:24px;font-size:.93rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{padding:38px 0;font-size:.87rem;color:var(--acero)}
+  .footer-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--profundo);text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline}
+
+  /* ---------- WhatsApp flotante ---------- */
+  .wsp-flotante{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s;
+  }
+  .wsp-flotante:hover{transform:scale(1.08)}
+
+  /* ---------- Animación aparición ---------- */
+  .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .revela.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .revela{opacity:1!important;transform:none!important}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    section{padding:64px 0}
+    .hero{padding:36px 0 0}
+    .hero-inner{grid-template-columns:1fr;padding:44px 28px;gap:36px}
+    .hero-foto{max-width:320px;margin:0 auto}
+    .sobre-grid,.contacto-caja{grid-template-columns:1fr;gap:40px}
+    .contacto-caja{padding:44px 28px}
+    .pasos{grid-template-columns:1fr;gap:36px}
+    .linea-pasos{display:none}
+    .nav ul{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:var(--niebla);flex-direction:column;gap:0;align-items:stretch;
+      border-bottom:1px solid var(--bruma);padding:8px 0;
+    }
+    .nav ul.abierto{display:flex}
+    .nav ul li{padding:12px 6%}
+    .menu-btn{display:block}
+  }
+  a:focus-visible,button:focus-visible{outline:3px solid var(--lavanda-osc);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="contenedor nav">
+    <a class="logo" href="#inicio">Lic. Laura <em>Giménez</em></a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+    <ul id="menu">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a class="nav-cta" href="#contacto">Agendar consulta</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="contenedor">
+    <div class="hero-inner">
+      <svg class="ondas" viewBox="0 0 480 480" aria-hidden="true">
+        <circle cx="240" cy="240" r="70"/>
+        <circle cx="240" cy="240" r="120"/>
+        <circle cx="240" cy="240" r="170"/>
+        <circle cx="240" cy="240" r="220"/>
+      </svg>
+      <div>
+        <span class="eyebrow">Psicóloga clínica · Mendoza</span>
+        <h1>La calma también <em>se construye</em>. Empecemos hoy.</h1>
+        <p>Acompaño a adultos, adolescentes y parejas en procesos de ansiedad, duelo, autoestima y crisis vitales. Terapia presencial en Mendoza y online para todo el país.</p>
+        <div class="botones">
+          <a class="btn btn-primario" href="https://wa.me/5492610000000?text=Hola%20Laura%2C%20quiero%20agendar%20una%20primera%20consulta" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.3Z"/></svg>
+            Escribime por WhatsApp
+          </a>
+          <a class="btn btn-fantasma" href="#proceso">¿Cómo es una primera sesión?</a>
+        </div>
+        <p class="hero-nota">Respondo en menos de 24 hs · Turnos de lunes a viernes</p>
+      </div>
+      <div class="hero-foto">[ Foto profesional de la psicóloga — luz natural, mirando a cámara ]</div>
+    </div>
+    <div class="franja">
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E6B8C" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg>M.P. N.º 0000 — Colegio de Psicólogos de Mendoza</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E6B8C" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>+8 años de experiencia clínica</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E6B8C" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Presencial y online</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IDENTIFICACIÓN ============ -->
+<section class="revela">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <span class="eyebrow">¿Te suena familiar?</span>
+      <h2>A veces el primer paso es ponerle nombre a lo que sentís</h2>
+      <p>Consultar no es exagerar. Estos son algunos de los motivos más frecuentes por los que las personas llegan a mi consulta.</p>
+    </div>
+    <div class="lista-sintomas">
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Sentís ansiedad o angustia que no podés explicar.</div>
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Estás atravesando un duelo, una ruptura o un cambio grande.</div>
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Te cuesta poner límites o sostener tu autoestima.</div>
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Los conflictos de pareja o familia se repiten una y otra vez.</div>
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Dormís mal, estás irritable o sin energía hace semanas.</div>
+      <div class="sintoma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8AA6" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Simplemente sentís que necesitás un espacio para vos.</div>
+    </div>
+    <p class="cierre">Si te reconociste en alguno, hablemos. No hace falta tocar fondo para pedir ayuda.</p>
+  </div>
+</section>
+
+<!-- ============ SOBRE MÍ ============ -->
+<section id="sobre-mi" class="sobre revela">
+  <div class="contenedor sobre-grid">
+    <div class="sobre-foto">[ Segunda foto: en el consultorio o en un ambiente cálido ]</div>
+    <div class="sobre-texto">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Hola, soy Laura</h2>
+      <p>Soy Licenciada en Psicología egresada de la Universidad Nacional de Cuyo, con formación de posgrado en terapia cognitivo-conductual y abordaje del trauma. Hace más de 8 años acompaño procesos terapéuticos en Mendoza.</p>
+      <p>Creo en una terapia cercana y sin tecnicismos: un espacio donde puedas hablar con libertad, entender de dónde vienen tus síntomas y construir herramientas concretas para tu día a día.</p>
+      <div class="credenciales">
+        <div class="credencial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg>Matrícula profesional N.º 0000 — Colegio de Psicólogos de Mendoza</div>
+        <div class="credencial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Zm-16 3v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Posgrado en TCC y abordaje del trauma</div>
+        <div class="credencial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Atención presencial y online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios">
+  <div class="contenedor">
+    <div class="titulo-seccion revela">
+      <span class="eyebrow">Servicios</span>
+      <h2>¿En qué puedo acompañarte?</h2>
+      <p>Cada proceso es único. En la primera consulta definimos juntos el encuadre que mejor se adapte a tu momento.</p>
+    </div>
+    <div class="cards revela">
+      <div class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>Terapia individual</h3>
+        <p>Ansiedad, depresión, duelo, autoestima, estrés y crisis vitales. Un espacio semanal para vos.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7E6B8C" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.7 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21Z"/></svg></div>
+        <h3>Terapia de pareja</h3>
+        <p>Comunicación, conflictos repetidos, celos, crisis y decisiones importantes en el vínculo.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E5C76" stroke-width="2"><path d="M17 11a5 5 0 1 0-10 0"/><circle cx="12" cy="6" r="4"/><path d="M3 21c0-3.9 4-7 9-7s9 3.1 9 7"/></svg></div>
+        <h3>Adolescentes</h3>
+        <p>Acompañamiento en una etapa de cambios: identidad, vínculos, escuela y regulación emocional.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E7185" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+        <h3>Terapia online</h3>
+        <p>Sesiones por videollamada con la misma calidad y confidencialidad, estés donde estés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso" class="proceso revela">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <span class="eyebrow">Cómo trabajo</span>
+      <h2>Empezar terapia es más simple de lo que pensás</h2>
+    </div>
+    <div class="pasos">
+      <div class="linea-pasos" aria-hidden="true"></div>
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Me escribís</h3>
+        <p>Por WhatsApp o el formulario. Me contás brevemente qué te trae y coordinamos día y horario. Sin compromiso.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>Primera consulta</h3>
+        <p>Nos conocemos, escucho tu historia y te cuento cómo trabajo. Al final definimos juntos si seguimos y con qué frecuencia.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Tu proceso</h3>
+        <p>Sesiones semanales de 50 minutos, con objetivos claros que revisamos periódicamente. Vos marcás el ritmo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="contenedor">
+    <div class="titulo-seccion revela">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que solés querer saber antes de empezar</h2>
+    </div>
+    <div class="faq-lista revela">
+      <div class="faq-item">
+        <button class="faq-preg" aria-expanded="false">¿Cuánto dura y cuánto cuesta una sesión?<span class="mas">+</span></button>
+        <div class="faq-resp"><p>Las sesiones duran 50 minutos. El valor actualizado te lo comparto por WhatsApp antes de la primera consulta, junto con los medios de pago disponibles (efectivo, transferencia y Mercado Pago).</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-preg" aria-expanded="false">¿Trabajás con obras sociales o prepagas?<span class="mas">+</span></button>
+        <div class="faq-resp"><p>Atiendo de forma particular, pero entrego factura para que puedas solicitar reintegro a tu obra social o prepaga. Consultame por tu cobertura y te oriento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-preg" aria-expanded="false">¿La terapia online funciona igual que la presencial?<span class="mas">+</span></button>
+        <div class="faq-resp"><p>Sí. La evidencia muestra que la terapia por videollamada es igual de efectiva para la mayoría de los motivos de consulta. Solo necesitás un lugar tranquilo y conexión a internet.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-preg" aria-expanded="false">¿Todo lo que hablemos es confidencial?<span class="mas">+</span></button>
+        <div class="faq-resp"><p>Absolutamente. La confidencialidad está protegida por el secreto profesional y el código de ética del Colegio de Psicólogos. Lo que se habla en sesión queda en sesión.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-preg" aria-expanded="false">¿Y si no sé bien qué me pasa?<span class="mas">+</span></button>
+        <div class="faq-resp"><p>No necesitás llegar con un diagnóstico ni con las ideas claras. Justamente la terapia sirve para eso: ordenar, entender y ponerle palabras a lo que sentís.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="contacto revela">
+  <div class="contenedor">
+    <div class="contacto-caja">
+      <div>
+        <h2>Demos el primer paso juntos</h2>
+        <p class="intro">Escribime por WhatsApp y coordinamos tu primera consulta. Si preferís, también podés encontrarme en Instagram o escribirme por mail.</p>
+        <div class="dato">
+          <div class="icono-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.5 1.9L7.9 9.9a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 1.9-.5l3 .6a2 2 0 0 1 1.7 2Z"/></svg></div>
+          <div><strong>WhatsApp</strong><span>+54 9 261 000-0000</span></div>
+        </div>
+        <div class="dato">
+          <div class="icono-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><strong>Consultorio</strong><span>Ciudad de Mendoza — dirección exacta al coordinar turno</span></div>
+        </div>
+        <div class="dato">
+          <div class="icono-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><strong>Horarios</strong><span>Lunes a viernes, 9 a 19 hs</span></div>
+        </div>
+        <div class="dato">
+          <div class="icono-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></div>
+          <div><strong>Instagram</strong><span>@lic.lauragimenez</span></div>
+        </div>
+        <a class="btn btn-primario" style="margin-top:12px" href="https://wa.me/5492610000000?text=Hola%20Laura%2C%20quiero%20agendar%20una%20primera%20consulta" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+      </div>
+      <div class="mapa">[ Aquí va el iframe de Google Maps con la ubicación del consultorio ]<br><br>Se genera en Google Maps → Compartir → Insertar un mapa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="contenedor footer-flex">
+    <span>© 2026 Lic. Laura Giménez — Psicóloga · M.P. N.º 0000 · Mendoza, Argentina</span>
+    <span>Si estás en crisis, comunicate con el <a href="tel:135">Centro de Asistencia al Suicida: 135</a> (línea gratuita)</span>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOTANTE ============ -->
+<a class="wsp-flotante" href="https://wa.me/5492610000000?text=Hola%20Laura%2C%20quiero%20agendar%20una%20primera%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.3Z"/></svg>
+</a>
+
+<script>
+  // Menú móvil
+  function toggleMenu(btn){
+    const menu = document.getElementById('menu');
+    const abierto = menu.classList.toggle('abierto');
+    btn.setAttribute('aria-expanded', abierto);
+  }
+  document.querySelectorAll('#menu a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      document.getElementById('menu').classList.remove('abierto');
+      document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Acordeón FAQ
+  document.querySelectorAll('.faq-preg').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.parentElement;
+      const resp = item.querySelector('.faq-resp');
+      const abierto = item.classList.contains('abierto');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('abierto');
+        i.querySelector('.faq-resp').style.maxHeight = null;
+        i.querySelector('.faq-preg').setAttribute('aria-expanded','false');
+      });
+      if(!abierto){
+        item.classList.add('abierto');
+        resp.style.maxHeight = resp.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Aparición al hacer scroll
+  const observador = new IntersectionObserver(entradas=>{
+    entradas.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observador.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.revela').forEach(el=>observador.observe(el));
+</script>
+</body>
+</html>
